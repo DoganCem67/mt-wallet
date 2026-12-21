@@ -1,4 +1,38 @@
-/* Global styles. Theme colors (CSS variables) will be added in a later step. */
+/* Global styles. All colors are CSS variables so the dark theme can override them later. */
+:root {
+  --color-bg: #f2f4f8;
+  --color-surface: #ffffff;
+  --color-text: #1b2333;
+  --color-muted: #5b6577;
+  --color-border: #dde2ea;
+  --color-primary: #2f4bd8;
+  --color-primary-text: #ffffff;
+  --color-income: #11845b;
+  --color-expense: #d33a4a;
+  --color-warning: #b87900;
+  --color-on-accent: #ffffff; /* text on colored buttons (income, expense, category colors) */
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+
+/* Dark theme: only the colors change (set by ThemeContext as <html data-theme="dark">) */
+[data-theme='dark'] {
+  --color-bg: #10141c;
+  --color-surface: #1a202b;
+  --color-text: #e8ecf3;
+  --color-muted: #9aa4b5;
+  --color-border: #2c3442;
+  --color-primary: #7d93ff;
+  --color-primary-text: #10141c;
+  --color-income: #3dd68c;
+  --color-expense: #ff6b7a;
+  --color-warning: #f2b84b;
+  --color-on-accent: #10141c;
+  color-scheme: dark; /* dark date pickers and scrollbars */
+}
+
 *,
 *::before,
 *::after {
@@ -7,5 +41,777 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* Money amounts: digits line up in columns */
+.amount {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.income {
+  color: var(--color-income);
+}
+
+.expense {
+  color: var(--color-expense);
+}
+
+/* ---------- Forms ---------- */
+label,
+.field-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.error-text {
+  color: var(--color-expense);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.button {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-secondary {
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+
+.button-danger {
+  color: var(--color-expense);
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+/* Links that look like buttons */
+a.button {
+  text-decoration: none;
+  text-align: center;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.page-message {
+  padding: 2rem 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ---------- Login and register pages ---------- */
+.auth-page {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.auth-brand {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  margin: 0 0 0.5rem;
+}
+
+.auth-tagline {
+  color: var(--color-muted);
+  margin: 0 0 2rem;
+}
+
+.auth-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-switch {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* ---------- App layout (mobile first) ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* On wide screens, line the header up with the 720px wide page content */
+  padding: 0.75rem max(1rem, calc((100% - 720px) / 2 + 1rem));
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Round letter avatar (header and profile page) */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.avatar-large {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.75rem;
+}
+
+/* On phones: navigation is a bar fixed to the bottom of the screen */
+.app-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.app-nav a {
+  flex: 1;
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+/* NavLink adds the "active" class to the link of the current page */
+.app-nav a.active {
+  color: var(--color-primary);
+  box-shadow: inset 0 3px 0 var(--color-primary);
+}
+
+.app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 5rem; /* bottom space so the nav bar does not cover content */
+}
+
+/* On tablets and computers: navigation moves under the header */
+@media (min-width: 700px) {
+  .app-nav {
+    position: static;
+    justify-content: center;
+    gap: 0.5rem;
+    border-top: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .app-nav a {
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-nav a.active {
+    box-shadow: inset 0 -3px 0 var(--color-primary);
+  }
+
+  .app-main {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Middle link of the bottom bar on phones: the main action */
+.app-nav a.nav-add {
+  color: var(--color-primary);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  margin-top: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-header h1,
+.section-header h2 {
+  margin: 0;
+}
+
+.empty-state {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+.empty-state p {
+  color: var(--color-muted);
+  margin: 0 0 1rem;
+}
+
+/* ---------- Overview ---------- */
+.month-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 280px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.month-selector button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.balance {
+  margin-top: 1.5rem;
+}
+
+.balance p {
+  margin: 0;
+}
+
+.balance-label {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* The biggest thing on the screen: how much money is left this month */
+.balance-amount {
+  font-size: clamp(2.75rem, 13vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.balance-all-time {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.totals > div {
+  padding: 0.85rem 0;
+}
+
+.totals > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-border);
+}
+
+.totals-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.totals .amount {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Expense chart ---------- */
+.expense-chart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+
+.chart-legend {
+  flex: 1 1 260px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legend-name {
+  flex: 1;
+}
+
+.legend-percent {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.category-dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+/* ---------- Transaction list ---------- */
+.transaction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.transaction-list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.transaction-row:hover {
+  background: var(--color-bg);
+}
+
+.transaction-text {
+  flex: 1;
+  min-width: 0; /* lets long notes shrink instead of pushing the amount out */
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-title {
+  font-weight: 600;
+}
+
+.transaction-meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-row .amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Transaction form ---------- */
+.transaction-form {
+  max-width: 480px;
+}
+
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.type-switch button {
+  padding: 0.6rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius) - 3px);
+}
+
+.type-switch button.selected {
+  color: var(--color-on-accent);
+}
+
+.type-switch button.selected.expense {
+  background: var(--color-expense);
+}
+
+.type-switch button.selected.income {
+  background: var(--color-income);
+}
+
+.amount-input {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Categories are chips: tap one to choose it */
+.category-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-picker button {
+  padding: 0.45rem 0.85rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--category-color);
+  border-radius: 999px;
+}
+
+.category-picker button.selected {
+  color: var(--color-on-accent);
+  background: var(--category-color);
+  border-color: var(--category-color);
+}
+
+.optional {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.form-actions .button-danger {
+  margin-left: auto;
+}
+
+/* ---------- Fixed items ---------- */
+.page-intro {
+  color: var(--color-muted);
+  margin: 0 0 0.5rem;
+  max-width: 60ch;
+}
+
+.form-hint {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Meta text that may go to a second line instead of being cut off */
+.transaction-meta.can-wrap {
+  white-space: normal;
+}
+
+/* Small "fixed" label next to transactions added by a fixed item */
+.badge {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ---------- Budget ---------- */
+.budget-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.budget-list > li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.budget-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.budget-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.budget-spent {
+  color: var(--color-muted);
+}
+
+/* A button that looks like a link */
+.link-button {
+  padding: 0.25rem 0;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+.budget-bar {
+  margin-top: 0.5rem;
+  /* One color per level; the fill and the status text use it */
+  --level-color: var(--color-income);
+}
+
+.budget-bar.level-warning {
+  --level-color: var(--color-warning);
+}
+
+.budget-bar.level-over {
+  --level-color: var(--color-expense);
+}
+
+.budget-bar-numbers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.budget-percent {
+  font-weight: 700;
+  color: var(--level-color);
+}
+
+.budget-track {
+  height: 0.6rem;
+  margin: 0.35rem 0;
+  background: var(--color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.budget-fill {
+  height: 100%;
+  background: var(--level-color);
+  border-radius: 999px;
+}
+
+.budget-status {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--level-color);
+}
+
+/* On the overview, alerts sit in a box so they catch the eye */
+.budget-alerts {
+  padding: 1rem 1.25rem 0.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius);
+}
+
+.budget-alerts .budget-list > li:last-child {
+  border-bottom: none;
+}
+
+.limit-editor {
+  margin-top: 0.75rem;
+}
+
+.limit-editor-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.limit-editor-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Profile and settings ---------- */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.profile-info p {
+  margin: 0;
+}
+
+.profile-email {
+  font-weight: 700;
+  /* very long emails end with "…" instead of overflowing */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.setting p {
+  margin: 0;
+}
+
+.setting-name {
+  font-weight: 600;
+}
+
+.setting-hint {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Row of options where one is selected (language, theme) */
+.option-switch {
+  display: inline-flex;
+  padding: 0.2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.option-switch button {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+}
+
+.option-switch button.selected {
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+}
+
+.auth-language {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
 }
