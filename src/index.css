@@ -5,7 +5,7 @@
   --color-text: #1b2333;
   --color-muted: #5b6577;
   --color-border: #dde2ea;
-  --color-primary: #2f4bd8;
+  --color-primary: #5b3fd6;
   --color-primary-text: #ffffff;
   --color-income: #11845b;
   --color-expense: #d33a4a;
@@ -14,7 +14,8 @@
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius: 10px;
+  --radius: 12px;
+  --transition: 150ms ease;
 }
 
 /* Dark theme: only the colors change (set by ThemeContext as <html data-theme="dark">) */
@@ -24,7 +25,7 @@
   --color-text: #e8ecf3;
   --color-muted: #9aa4b5;
   --color-border: #2c3442;
-  --color-primary: #7d93ff;
+  --color-primary: #a594ff;
   --color-primary-text: #10141c;
   --color-income: #3dd68c;
   --color-expense: #ff6b7a;
@@ -131,6 +132,16 @@ button {
   background: var(--color-primary);
   border: none;
   border-radius: var(--radius);
+  transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .button:disabled {
@@ -158,6 +169,7 @@ a.button {
 
 a {
   color: var(--color-primary);
+  transition: color var(--transition), opacity var(--transition);
 }
 
 .page-message {
