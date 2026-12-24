@@ -9,6 +9,8 @@ Students and young workers often do not know where their money goes during the m
 
 **Cüzdanım** ("My Wallet") is a simple, mobile-first web app for tracking income and expenses. Users write down what they earn and spend, see a monthly summary, set a limit for each category and get a warning before they go over it. The app works in Turkish and English and runs in any browser, on a phone or a computer.
 
+![Cüzdanım on a phone](docs/screenshot.png)
+
 ## 2. Related work
 
 - **Spreadsheets and notes:** free and flexible, but entering data on a phone is slow, and there are no charts or warnings unless you build them yourself.
@@ -112,13 +114,34 @@ users/{userId}/
 
 ## 5. Team contributions
 
-| Member | Role | Work so far |
-|---|---|---|
-| Yusuf Taha Doğan | Lead developer, backend and database | Firebase project, configuration and sign-in; Firestore data model and security rules; services for transactions, categories and fixed items; budget logic and automatic monthly fixed items; most features end to end |
-| Talha Dağcı | Frontend and design | Page layouts and navigation; mobile-first design; donut chart; light and dark theme; Turkish and English interface |
-| Doğan Cem Korkmaz | Setup, testing and documents | Vite + React project and GitHub repository; README with a full setup guide; sample data and screenshots; testing plan; this report; presentations |
+### Yusuf Taha Doğan (240254100) – Lead developer, backend and database
 
-Each member commits their own work from their own GitHub account.
+- **Firebase setup:** created the Firebase project, turned on Email/Password sign-in and Cloud Firestore, and connected the app (`src/firebase.js`).
+- **Accounts:** sign-up, sign-in and sign-out (`src/services/authService.js`, `src/context/AuthContext.jsx`), and the protected pages that need sign-in (`src/components/ProtectedRoute.jsx`).
+- **Data model and security:** designed the Firestore structure under `users/{userId}` and wrote `firestore.rules`, so each user can only reach their own data.
+- **Services:** all reads and writes to Firestore: transactions (`transactionService.js`), categories with the 14 ready-made ones and monthly limits (`categoryService.js`), and fixed items (`recurringService.js`).
+- **Live data:** `src/context/DataContext.jsx` keeps the user's data up to date, creates the ready-made categories for new accounts and adds due fixed items once a month without duplicates.
+- **Features end to end:** add/edit/delete transactions (`TransactionForm.jsx`, `Transactions.jsx`), the Budget page with 80% and over-limit warnings (`Budget.jsx`, `src/utils/budget.js`) and fixed income and expenses (`Recurring.jsx`, `RecurringForm.jsx`, `src/utils/recurring.js`).
+- **Calculations:** monthly totals and spending per category (`src/utils/transactions.js`).
+
+### Talha Dağcı (210254066) – Frontend and design
+
+- **Visual design:** the color palette, typography and the light and dark themes in `src/index.css`, including the purple-indigo main color and button hover effects.
+- **Layout and navigation:** header, bottom navigation and page layout (`src/components/Layout.jsx`), mobile-first and also usable on a computer.
+- **Overview page:** balance, income and expense cards, quick-add buttons and budget alerts box (`src/pages/Overview.jsx`).
+- **Charts:** the donut chart of expenses by category with Recharts (`src/components/ExpenseChart.jsx`).
+- **UI components:** month selector, income/expense switch, category chips, transaction rows and lists, budget bars and option switches (`MonthSelector`, `TypeSwitch`, `CategoryPicker`, `TransactionRow`, `TransactionList`, `BudgetBar`, `OptionSwitch`).
+- **Theme and language:** theme switch (`src/context/ThemeContext.jsx`), Turkish/English switch (`src/context/LanguageContext.jsx`, `LanguageSwitch.jsx`), all interface texts in `src/i18n/tr.js` and `src/i18n/en.js`, and the Profile page with these settings (`src/pages/Profile.jsx`).
+
+### Doğan Cem Korkmaz (210254047) – Setup, testing and documents
+
+- **Project setup:** created the Vite + React project and the GitHub repository, set up linting (`.oxlintrc.json`), `.gitignore` and `.env.example`, so Firebase keys never enter the repository.
+- **Helpers and forms:** form checks (`src/utils/validation.js`), money and date formatting (`src/utils/format.js`), readable sign-in error messages (`src/utils/authErrors.js`) and the Login and Register pages.
+- **Sample data:** the one-click demo data with three months of transactions and budget limits (`src/utils/demoData.js`).
+- **Testing:** the testing plan and the checks in Section 6 (build, lint, browser tests on a phone-sized screen, security rule checks); Vitest unit tests for `src/utils` are next.
+- **Documents:** `README.md` with the full setup guide and screenshots (`docs/screenshot.png`), this report (all sections) and the presentation slides in `presentations/`.
+
+Each member commits their own work from their own GitHub account, so the commit history shows who did what.
 
 ## 6. Testing
 
