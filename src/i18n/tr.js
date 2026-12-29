@@ -127,6 +127,18 @@ const tr = {
   themeLight: 'Açık',
   themeDark: 'Koyu',
   account: 'Hesap',
+
+  // Walki (spending assistant)
+  walkiIntro: 'Bu ayki harcamalarına göre uyarılar ve ipuçları',
+  walkiClose: 'Kapat',
+  walkiNoData: 'Henüz işlem yok. İlk gelirini veya giderini ekleyince burada ipuçları görürsün.',
+  walkiAllGood: 'Şimdilik her şey yolunda, bir uyarı yok.',
+  walkiOverTitle: 'Limiti aştın',
+  walkiOverText: '{category}: bu ayki limitini {amount} aştın.',
+  walkiWarningTitle: 'Limite yaklaştın',
+  walkiWarningText: '{category}: limitin %{percent} kadarını harcadın. Ayın bitmesine kalan gün: {days}. Günlük harcamanı biraz azaltmayı dene.',
+  walkiIncreaseTitle: 'Harcaman arttı',
+  walkiIncreaseText: '{category}: geçen ayın aynı günlerine göre %{percent} daha fazla harcadın.',
 }
 
 export default tr

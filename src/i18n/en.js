@@ -127,6 +127,18 @@ const en = {
   themeLight: 'Light',
   themeDark: 'Dark',
   account: 'Account',
+
+  // Walki (spending assistant)
+  walkiIntro: "Warnings and tips from this month's spending",
+  walkiClose: 'Close',
+  walkiNoData: 'No transactions yet. Add your first income or expense to see tips here.',
+  walkiAllGood: 'Everything looks good, no warnings for now.',
+  walkiOverTitle: 'Over the limit',
+  walkiOverText: "{category}: you are {amount} over this month's limit.",
+  walkiWarningTitle: 'Close to the limit',
+  walkiWarningText: '{category}: you spent {percent}% of the limit. Days left this month: {days}. Try to spend a little less each day.',
+  walkiIncreaseTitle: 'Spending went up',
+  walkiIncreaseText: '{category}: you spent {percent}% more than on the same days of last month.',
 }
 
 export default en

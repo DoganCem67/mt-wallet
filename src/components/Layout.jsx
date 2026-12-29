@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../context/DataContext'
 import { useLanguage } from '../context/LanguageContext'
+import Walki from './Walki'
 
 function Layout() {
   const { user } = useAuth()
@@ -36,6 +37,9 @@ function Layout() {
 
       {/* Pages are shown after the user's data has loaded */}
       <main className="app-main">{loading ? <p className="page-message">{t('loading')}</p> : <Outlet />}</main>
+
+      {/* Spending assistant in the bottom right corner */}
+      {!loading && <Walki />}
     </div>
   )
 }
